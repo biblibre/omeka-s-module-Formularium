@@ -18,6 +18,17 @@ class Formularium extends AbstractBlockLayout
     public function form(PhpRenderer $view, SiteRepresentation $site, ?SitePageRepresentation $page = null, ?SitePageBlockRepresentation $block = null)
     {
         $forms = $view->api()->search('formularium_forms')->getContent();
+        if (!$forms) {
+            return
+                $view->translate('No forms have been created yet.')
+                . ' '
+                . $view->hyperlink(
+                    $view->translate('Create a new form'),
+                    $view->url('admin/formularium/form', ['action' => 'add'])
+                );
+
+        }
+
         $valueOptions = [];
         foreach ($forms as $form) {
             $valueOptions[$form->id()] = $form->name();
@@ -27,7 +38,6 @@ class Formularium extends AbstractBlockLayout
         $select->setLabel('Form'); // @translate
         $select->setValueOptions($valueOptions);
         $select->setEmptyOption('');
-        $select->setAttribute('required', true);
         $select->setValue($block ? $block->dataValue('formularium_form_id') : '');
 
         return $view->formRow($select);
@@ -40,6 +50,10 @@ class Formularium extends AbstractBlockLayout
         $request = $serviceLocator->get('Application')->getRequest();
 
         $formularium_form_id = $block->dataValue('formularium_form_id');
+        if (!$formularium_form_id) {
+            return '';
+        }
+
         $formulariumForm = $api->read('formularium_forms', $formularium_form_id)->getContent();
         $form = $view->formularium()->getForm($formulariumForm);
         $form->get('formularium_site_page_block_id')->setAttribute('value', $block->id());
