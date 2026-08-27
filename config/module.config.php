@@ -59,6 +59,7 @@ return [
             'Formularium\Form\FormulariumForm' => Service\Form\FormulariumFormFactory::class,
             'Formularium\Form\Element\SubmitterSelect' => Service\Form\Element\SubmitterSelectFactory::class,
             'Formularium\Form\Element\HandlerSelect' => Service\Form\Element\HandlerSelectFactory::class,
+            'Formularium\Form\Element\HCaptcha' => Service\Form\Element\HCaptchaFactory::class,
         ],
     ],
     'formularium_form_action_types' => [
@@ -71,6 +72,7 @@ return [
         'invokables' => [
             'checkbox' => FormComponentType\Checkbox::class,
             'recaptcha' => FormComponentType\Recaptcha::class,
+            'hcaptcha' => FormComponentType\HCaptcha::class,
             'text_input' => FormComponentType\TextInput::class,
             'email' => FormComponentType\Email::class,
             'textarea' => FormComponentType\Textarea::class,

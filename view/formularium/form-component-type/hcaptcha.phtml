@@ -1,0 +1,6 @@
+<?php
+$this->headScript()->appendFile('https://js.hcaptcha.com/1/api.js', null, ['async' => true, 'defer' => true]);
+$element = $form->get('h-captcha-response');
+// echo $this->formRow($element); TODO Implement proper view helper for HCaptcha form element
+?>
+<div class="h-captcha" data-sitekey="<?= $this->escapeHtml($element->getOption('sitekey')) ?>"></div>
