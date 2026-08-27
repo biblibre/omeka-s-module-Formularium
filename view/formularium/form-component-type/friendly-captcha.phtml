@@ -1,0 +1,6 @@
+<?php
+$this->headScript()->appendFile('https://cdn.jsdelivr.net/npm/@friendlycaptcha/sdk@1.0.2/site.min.js', null, ['async' => true, 'defer' => true, 'type' => 'module']);
+$element = $form->get('frc-captcha-response');
+// echo $this->formRow($element); TODO Implement proper view helper for HCaptcha form element
+?>
+<div class="frc-captcha" data-sitekey="<?= $this->escapeHtml($element->getOption('sitekey')) ?>"></div>
