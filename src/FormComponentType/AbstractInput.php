@@ -100,6 +100,6 @@ abstract class AbstractInput extends AbstractFormComponentType
             $element->setValue($data[$name]);
         }
 
-        return $renderer->formRow($element, null, null, 'formularium/common/form-row');
+        return $renderer->formulariumFormRow($element);
     }
 }

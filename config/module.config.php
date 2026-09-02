@@ -255,6 +255,7 @@ return [
         'invokables' => [
             'formulariumFormComponents' => Form\View\Helper\FormComponents::class,
             'formulariumFormActions' => Form\View\Helper\FormActions::class,
+            'formulariumFormRow' => Form\View\Helper\FormRow::class,
         ],
         'factories' => [
             'formularium' => Service\View\Helper\FormulariumFactory::class,
