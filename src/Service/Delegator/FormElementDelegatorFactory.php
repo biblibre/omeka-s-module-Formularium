@@ -13,6 +13,7 @@ class FormElementDelegatorFactory implements DelegatorFactoryInterface
         callable $callback, ?array $options = null
     ) {
         $formElement = $callback();
+        $formElement->addClass('Formularium\Form\Element\Altcha', 'formulariumFormAltcha');
         $formElement->addClass('Formularium\Form\Element\Components', 'formulariumFormComponents');
         $formElement->addClass('Formularium\Form\Element\Actions', 'formulariumFormActions');
         return $formElement;

@@ -1,0 +1,14 @@
+{
+    "name": "biblibre/omeka-s-module-formularium",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Julian Maurice",
+            "email": "julian.maurice@biblibre.com"
+        }
+    ],
+    "require": {
+        "altcha-org/altcha": "^2.1"
+    }
+}
