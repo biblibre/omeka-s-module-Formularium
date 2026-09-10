@@ -173,6 +173,22 @@ class Module extends AbstractModule
         REFERENCES formularium_form_submission (id) 
         ON DELETE CASCADE;
         SQL);
+
+        $settings = $serviceLocator->get('Omeka\Settings');
+        $settings->set(
+            'formularium_altcha_hmac_signature_secret',
+            sodium_bin2base64(
+                random_bytes(32),
+                SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING,
+            )
+        );
+        $settings->set(
+            'formularium_altcha_hmac_key_signature_secret',
+            sodium_bin2base64(
+                random_bytes(32),
+                SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING,
+            )
+        );
     }
 
     public function uninstall(ServiceLocatorInterface $serviceLocator)
@@ -184,6 +200,10 @@ class Module extends AbstractModule
         $connection->executeStatement('DROP TABLE formularium_form_action_result');
         $connection->executeStatement('DROP TABLE formularium_form_submission');
         $connection->executeStatement('DROP TABLE formularium_form');
+
+        $settings = $serviceLocator->get('Omeka\Settings');
+        $settings->delete('formularium_altcha_hmac_signature_secret');
+        $settings->delete('formularium_altcha_hmac_key_signature_secret');
     }
 
     public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $serviceLocator)
@@ -255,6 +275,24 @@ class Module extends AbstractModule
             ALTER TABLE formularium_form
             DROP resource_page_block_title
             SQL);
+        }
+
+        if (Comparator::lessThan($oldVersion, '0.6.0')) {
+            $settings = $serviceLocator->get('Omeka\Settings');
+            $settings->set(
+                'formularium_altcha_hmac_signature_secret',
+                sodium_bin2base64(
+                    random_bytes(32),
+                    SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING,
+                )
+            );
+            $settings->set(
+                'formularium_altcha_hmac_key_signature_secret',
+                sodium_bin2base64(
+                    random_bytes(32),
+                    SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING,
+                )
+            );
         }
     }
 

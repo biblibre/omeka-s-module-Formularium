@@ -39,6 +39,7 @@ return [
             'Formularium\Controller\Admin\Form' => Controller\Admin\FormController::class,
             'Formularium\Controller\Admin\FormSubmission' => Controller\Admin\FormSubmissionController::class,
             'Formularium\Controller\Site\Form' => Controller\Site\FormController::class,
+            'Formularium\Controller\Site\Altcha' => Controller\Site\AltchaController::class,
         ],
     ],
     'entity_manager' => [
@@ -55,6 +56,7 @@ return [
             'Formularium\Form\Element\Actions' => Form\Element\Actions::class,
         ],
         'factories' => [
+            'Formularium\Form\Element\Altcha' => Service\Form\Element\AltchaFactory::class,
             'Formularium\Form\FormForm' => Service\Form\FormFormFactory::class,
             'Formularium\Form\FormulariumForm' => Service\Form\FormulariumFormFactory::class,
             'Formularium\Form\Element\SubmitterSelect' => Service\Form\Element\SubmitterSelectFactory::class,
@@ -69,6 +71,7 @@ return [
     ],
     'formularium_form_component_types' => [
         'invokables' => [
+            'altcha' => FormComponentType\Altcha::class,
             'checkbox' => FormComponentType\Checkbox::class,
             'recaptcha' => FormComponentType\Recaptcha::class,
             'text_input' => FormComponentType\TextInput::class,
@@ -218,6 +221,16 @@ return [
                                     ],
                                 ],
                             ],
+                            'altcha-challenge' => [
+                                'type' => \Laminas\Router\Http\Segment::class,
+                                'options' => [
+                                    'route' => '/altcha-challenge',
+                                    'defaults' => [
+                                        'controller' => 'altcha',
+                                        'action' => 'challenge',
+                                    ],
+                                ],
+                            ],
                         ],
                     ],
                 ],
@@ -253,6 +266,7 @@ return [
     ],
     'view_helpers' => [
         'invokables' => [
+            'formulariumFormAltcha' => Form\View\Helper\FormAltcha::class,
             'formulariumFormComponents' => Form\View\Helper\FormComponents::class,
             'formulariumFormActions' => Form\View\Helper\FormActions::class,
             'formulariumFormRow' => Form\View\Helper\FormRow::class,
@@ -271,6 +285,9 @@ return [
     'view_manager' => [
         'template_path_stack' => [
             dirname(__DIR__) . '/view',
+        ],
+        'strategies' => [
+            'ViewJsonStrategy',
         ],
     ],
 ];

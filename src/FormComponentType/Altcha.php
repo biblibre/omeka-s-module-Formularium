@@ -1,0 +1,45 @@
+<?php
+
+namespace Formularium\FormComponentType;
+
+use Formularium\FormComponent\FormComponent;
+use Laminas\Form\Fieldset;
+use Laminas\Form\Form;
+use Laminas\View\Renderer\PhpRenderer;
+
+class Altcha extends AbstractFormComponentType
+{
+    public function getLabel(): string
+    {
+        return 'CAPTCHA: Altcha'; // @translate
+    }
+
+    public function settingsFieldsetAddElements(Fieldset $fieldset): void
+    {
+        $fieldset->add([
+            'name' => 'label',
+            'type' => 'Laminas\Form\Element\Text',
+            'options' => [
+                'label' => 'Label', // @translate
+            ],
+        ]);
+    }
+
+    public function render(PhpRenderer $renderer, Form $form, FormComponent $formComponent, $data = null): string
+    {
+        return $renderer->partial('formularium/form-component-type/altcha', ['form' => $form, 'formComponent' => $formComponent, 'data' => $data]);
+    }
+
+    public function formAddElements(Form $form, FormComponent $formComponent): void
+    {
+        $label = trim($formComponent->getSetting('label', ''));
+
+        $form->add([
+            'name' => 'altcha',
+            'type' => 'Formularium\Form\Element\Altcha',
+            'options' => [
+                'label' => $label !== '' ? $label : null,
+            ],
+        ]);
+    }
+}

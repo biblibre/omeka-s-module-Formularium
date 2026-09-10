@@ -11,7 +11,7 @@ class Recaptcha extends AbstractFormComponentType
 {
     public function getLabel(): string
     {
-        return 'Recaptcha (antispam)'; // @translate
+        return 'CAPTCHA: Recaptcha'; // @translate
     }
 
     public function settingsFieldsetAddElements(Fieldset $fieldset): void

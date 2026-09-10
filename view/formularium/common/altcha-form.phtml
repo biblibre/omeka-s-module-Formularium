@@ -1,0 +1,13 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Laminas\Form\Element $element
+ */
+
+$this->headScript()->appendFile($this->assetUrl('vendor/altcha/3.2.2/altcha.i18n.min.js', 'Formularium'), null, ['async' => true, 'defer' => true]);
+$configuration = [
+    'hideLogo' => true,
+    'hideFooter' => true,
+];
+?>
+<altcha-widget configuration="<?= $this->escapeHtml(json_encode($configuration)) ?>" challenge="<?= $this->escapeHtml($this->url('site/formularium/altcha-challenge', [], [], true)) ?>"></altcha-widget>

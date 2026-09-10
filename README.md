@@ -38,7 +38,7 @@ and actions.
 
 - Create unlimited forms with an unlimited number of components and actions
 - Different component types: text, text area, dropdown list, checkbox, antispam
-  (recaptcha), file upload, ... (other modules can add their own)
+  (recaptcha, altcha), file upload, ... (other modules can add their own)
 - One action type: send an email (other modules can add their own)
 - Forms can be displayed on site pages or on site resource pages
 - Form submissions are entirely saved (uploaded files included) so they can be
@@ -74,3 +74,6 @@ Formularium was sponsored by:
 
 Formularium is distributed under the GNU General Public License, version 3 (GPLv3).
 The full text of this license is given in the `LICENSE` file.
+
+The ALTCHA widget is distributed under the MIT license.
+The full text of this license is given in the `vendor/altcha/LICENSE` file.
